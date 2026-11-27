@@ -1,0 +1,48 @@
+=== Testes de caixa branca — VERSÃO ORIGINAL ===
+Diretório de trabalho: /home/claude/atividade-caixa-branca/out/trabalho-original
+
+[PASSOU] CT-C01 - P1: estoque.csv vazio, código A1 -> 0
+[PASSOU] CT-C02 - P2: A1 é a 1ª linha (break) -> 10
+[PASSOU] CT-C03 - P2+iteração do laço: B2 é a 2ª linha -> 5
+[PASSOU] CT-C04 - P3: código inexistente (laço esgota o arquivo) -> 0
+[FALHOU] CT-C05 - P4: estoque.csv ausente -> deve sinalizar erro (EstoqueException)
+            -> esperava EstoqueException mas o método retornou normalmente: 0
+[NAO-EXEC] CT-C06 - P5: IOException em readLine()
+            -> legado não permite injetar falha de leitura (arquivo e FileReader fixos no código)
+[PASSOU] CT-C07 - Limite: A1;0 -> 0
+[FALHOU] CT-C08 - Entrada inválida: código null -> IllegalArgumentException
+            -> esperava IllegalArgumentException mas o método retornou normalmente: 0
+[FALHOU] CT-C09 - Dados inválidos: linha sem ';' -> EstoqueException
+            -> esperava EstoqueException mas foi lançada ArrayIndexOutOfBoundsException (Index 1 out of bounds for length 1)
+[FALHOU] CT-C10 - Dados inválidos: quantidade não numérica -> EstoqueException
+            -> esperava EstoqueException mas foi lançada NumberFormatException (For input string: "abc")
+[FALHOU] CT-C11 - Espaços ao redor dos campos ' A1 ; 10' -> 10
+            -> esperado <10> mas foi <0>
+[PASSOU] CT-C12 - Linha em branco antes do produto -> 10
+[FALHOU] CT-C13 - Recurso: estoque.csv deve estar fechado após o retorno
+            -> o descritor de estoque.csv continua aberto após o retorno do método (recurso não fechado)
+[PASSOU] CT-R01 - P1: quantidade 11 > estoque 10 -> false e nada gravado
+[FALHOU] CT-R02 - P2: saída de 4 -> true, arquivo contém 'A1;4' e última = A1
+            -> retornou true, mas movimentacoes.txt tem 0 bytes, conteúdo='' (esperado 'A1;4\n')
+[FALHOU] CT-R03 - P3: movimentacoes.txt é um diretório -> deve sinalizar erro
+            -> esperava EstoqueException mas o método retornou normalmente: false
+[NAO-EXEC] CT-R04 - P4: IOException em write()
+            -> legado não permite injetar falha de escrita (FileWriter fixo e nunca descarregado)
+[PASSOU] CT-R05 - Limite: saída 10 == estoque 10 -> true
+[FALHOU] CT-R06 - Limite inválido: quantidade 0 -> IllegalArgumentException
+            -> esperava IllegalArgumentException mas o método retornou normalmente: true
+[FALHOU] CT-R07 - Entrada inválida: quantidade -5 -> IllegalArgumentException
+            -> esperava IllegalArgumentException mas o método retornou normalmente: true
+[PASSOU] CT-R08 - Produto inexistente, quantidade 1 -> false
+[FALHOU] CT-R09 - Código com ';' (injeção de registro) -> IllegalArgumentException
+            -> esperava IllegalArgumentException mas o método retornou normalmente: false
+[FALHOU] CT-R10 - Saídas acumuladas: 8 + 8 com estoque 10 -> 2ª deve ser false
+            -> 2ª saída de 8 aceita (total 16 > estoque 10): saldo não é descontado
+[FALHOU] CT-R11 - estoque.csv ausente em registrarSaida -> deve sinalizar erro
+            -> esperava EstoqueException mas o método retornou normalmente: false
+[NAO-EXEC] CT-R12 - movimentacoes.txt malformado
+            -> legado não lê movimentacoes.txt (não há o que validar)
+[FALHOU] CT-R13 - Recurso: movimentacoes.txt deve estar fechado após o retorno
+            -> o descritor de movimentacoes.txt continua aberto após o retorno do método (recurso não fechado)
+
+RESUMO (ORIGINAL): 9 passaram, 14 falharam, 3 não executáveis

@@ -1,0 +1,31 @@
+=== Testes de caixa branca — VERSÃO REVISADA ===
+Diretório de trabalho: /home/claude/atividade-caixa-branca/out/trabalho-revisado
+
+[PASSOU] CT-C01 - P1: estoque.csv vazio, código A1 -> 0
+[PASSOU] CT-C02 - P2: A1 é a 1ª linha (break) -> 10
+[PASSOU] CT-C03 - P2+iteração do laço: B2 é a 2ª linha -> 5
+[PASSOU] CT-C04 - P3: código inexistente (laço esgota o arquivo) -> 0
+[PASSOU] CT-C05 - P4: estoque.csv ausente -> deve sinalizar erro (EstoqueException)
+[PASSOU] CT-C06 - P5: IOException em readLine() (test double) -> EstoqueException e leitor fechado
+[PASSOU] CT-C07 - Limite: A1;0 -> 0
+[PASSOU] CT-C08 - Entrada inválida: código null -> IllegalArgumentException
+[PASSOU] CT-C09 - Dados inválidos: linha sem ';' -> EstoqueException
+[PASSOU] CT-C10 - Dados inválidos: quantidade não numérica -> EstoqueException
+[PASSOU] CT-C11 - Espaços ao redor dos campos ' A1 ; 10' -> 10
+[PASSOU] CT-C12 - Linha em branco antes do produto -> 10
+[PASSOU] CT-C13 - Recurso: estoque.csv deve estar fechado após o retorno
+[PASSOU] CT-R01 - P1: quantidade 11 > estoque 10 -> false e nada gravado
+[PASSOU] CT-R02 - P2: saída de 4 -> true, arquivo contém 'A1;4' e última = A1
+[PASSOU] CT-R03 - P3: movimentacoes.txt é um diretório -> deve sinalizar erro
+[PASSOU] CT-R04 - P4: IOException em write()/flush (test double) -> EstoqueException, escritor fechado
+[PASSOU] CT-R05 - Limite: saída 10 == estoque 10 -> true
+[PASSOU] CT-R06 - Limite inválido: quantidade 0 -> IllegalArgumentException
+[PASSOU] CT-R07 - Entrada inválida: quantidade -5 -> IllegalArgumentException
+[PASSOU] CT-R08 - Produto inexistente, quantidade 1 -> false
+[PASSOU] CT-R09 - Código com ';' (injeção de registro) -> IllegalArgumentException
+[PASSOU] CT-R10 - Saídas acumuladas: 8 + 8 com estoque 10 -> 2ª deve ser false
+[PASSOU] CT-R11 - estoque.csv ausente em registrarSaida -> deve sinalizar erro
+[PASSOU] CT-R12 - movimentacoes.txt malformado -> EstoqueException e nada gravado
+[PASSOU] CT-R13 - Recurso: movimentacoes.txt deve estar fechado após o retorno
+
+RESUMO (REVISADO): 26 passaram, 0 falharam, 0 não executáveis
